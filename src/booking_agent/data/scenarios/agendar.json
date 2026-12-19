@@ -1,0 +1,40 @@
+{
+  "description": "Cliente pregunta precio, pide domingo (cerrado), agenda el lunes siguiente.",
+  "turns": [
+    {
+      "user": "Hola, buenas tardes. ¿Cuánto cuesta la depilación de axilas?",
+      "tool_calls": [{"name": "list_services"}],
+      "agent": "La depilación láser de axilas cuesta {{servicios.0.precio}} y dura {{servicios.0.duracion_minutos}} minutos. ¿Le gustaría agendar una cita?"
+    },
+    {
+      "user": "Sí. ¿Tienen lugar el domingo?",
+      "tool_calls": [{"name": "check_availability", "params": {"service": "axilas", "date": "{{sunday}}"}}],
+      "agent": "Los domingos estamos cerrados. El día más cercano con lugar es el {{dias_alternativos.0.para_decir}}. ¿Le acomoda?"
+    },
+    {
+      "user": "Sí, el {{day_spoken}} en la mañana.",
+      "tool_calls": [{"name": "check_availability", "params": {"service": "axilas", "date": "{{day}}"}}],
+      "agent": "El {{para_decir}} en la mañana tengo a las {{horarios.0}} o a las {{horarios.1}}. ¿Cuál prefiere?"
+    },
+    {
+      "user": "A las diez está perfecto.",
+      "agent": "Muy bien. ¿Me da su nombre completo y un teléfono a 10 dígitos?"
+    },
+    {
+      "user": "Mariana López, mi teléfono es 722 123 4567.",
+      "agent": "Para confirmar: depilación de axilas el {{day_spoken}} a las 10 de la mañana, a nombre de Mariana López, teléfono 722 123 45 67. ¿Es correcto?"
+    },
+    {
+      "user": "Sí, correcto.",
+      "tool_calls": [{
+        "name": "book_appointment",
+        "params": {"service": "axilas", "date": "{{day}}", "time": "10:00", "customer_name": "Mariana López", "phone": "722 123 4567"}
+      }],
+      "agent": "¡Listo! Su cita quedó agendada para el {{cita.para_decir}}. Su folio es {{cita.folio}}. ¿Le ayudo con algo más?"
+    },
+    {
+      "user": "No, es todo. Gracias.",
+      "agent": "Con gusto, Mariana. Le esperamos. ¡Que tenga buena tarde!"
+    }
+  ]
+}

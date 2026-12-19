@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "elevenlabs-voice-booking-agent"
+version = "0.1.0"
+description = "A Spanish-speaking voice receptionist that books appointments, built on the ElevenLabs Agents Platform."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["elevenlabs", "voice-agent", "conversational-ai", "appointments", "spanish"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Natural Language :: Spanish",
+    "Natural Language :: English",
+    "Topic :: Communications :: Telephony",
+]
+dependencies = [
+    "elevenlabs>=2.85,<3",
+    "pydantic>=2.5,<3",
+    # zoneinfo needs the IANA database on Windows
+    "tzdata; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+voice = ["elevenlabs[pyaudio]>=2.85,<3"]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+booking-agent = "booking_agent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/booking_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["elevenlabs.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# The SDK's conversation module has untyped methods; our own code stays strict.
+module = ["booking_agent.integration", "booking_agent.simulate", "booking_agent.cli"]
+disallow_untyped_calls = false
