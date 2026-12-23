@@ -1,33 +1,52 @@
-# Agente de voz para agendar citas en una clínica láser · ElevenLabs Agents + Python
+# Una recepcionista de voz que agenda citas · ElevenLabs + Python
 
 [English](README.md)
 
-Una recepcionista de voz en español de México que responde dudas, consulta la disponibilidad real
-y agenda o cancela citas. Está hecha con la
-[plataforma de agentes de ElevenLabs](https://elevenlabs.io/docs/eleven-agents/overview) y su
-[SDK oficial de Python](https://github.com/elevenlabs/elevenlabs-python), con **herramientas de
-cliente** (client tools) que ejecutan la lógica de citas en tu propio proceso.
-
-El caso de uso viene de un negocio real: el pequeño estudio de depilación láser de mi familia en
-Metepec, México. El repo trae datos de demostración, no los precios ni el horario reales.
-
-> 🎧 **Demo grabada:** _próximamente_
+**Hice esto para mostrar cómo usaría la API de ElevenLabs en un negocio real.** Es un proyecto de
+portafolio, basado en el pequeño estudio de depilación láser de mi familia en Metepec, México.
 
 ## Qué hace
 
-- Conversa en español de México, por micrófono o por chat de texto.
-- Explica servicios, precios y políticas a partir de un catálogo en JSON.
-- Consulta disponibilidad según horario, duración del servicio, anticipación mínima y citas ya
-  tomadas.
-- Agenda solo después de repetir los datos y recibir un "sí" claro, y da un folio corto y fácil
-  de dictar (sin 0/O ni 1/I).
-- Busca y cancela citas, respetando la política de 24 horas.
-- Cuelga con amabilidad y deja en ElevenLabs un resumen estructurado (resultado, servicio) y una
-  evaluación de si la agente confirmó antes de agendar.
-- Funciona **sin conexión** en modo simulado, para que cualquiera pueda clonarlo y verlo
-  funcionar sin llave de API.
+1. Un cliente le habla en español, por voz o por texto.
+2. Revisa qué horarios están libres de verdad y agenda o cancela la cita.
+3. Repite los datos antes de agendar y le da al cliente un folio corto.
 
-## Arquitectura
+## Demo
+
+🎬 **Video: próximamente.** Una grabación de 2 minutos de una llamada real, hecha en mi estudio.
+
+## Dónde se podría usar
+
+- **Un spa o clínica de belleza** que quiere recibir citas por teléfono fuera de horario, cuando
+  nadie puede contestar.
+- **Un consultorio médico o dental** que quiere que sus pacientes agenden o cancelen su cita por
+  voz en lugar de esperar en la línea.
+- **Una estética o barbería** que ya no quiere perder llamadas mientras atiende a un cliente.
+
+Cada uno solo necesita su propio archivo de catálogo (servicios, precios, horario); el agente es
+el mismo.
+
+## Pruébalo en un minuto (sin llave de API)
+
+```bash
+pip install -e .
+booking-agent simulate
+```
+
+```
+Agente: ¡Hola! Gracias por llamar a Estudio Láser Demo, le atiende Sofía. ¿En qué le puedo ayudar?
+Cliente: Sí. ¿Tienen lugar el domingo?
+   -> check_availability({"service": "axilas", "date": "2026-12-27"})
+Agente: Los domingos estamos cerrados. El día más cercano con lugar es el lunes 28 de diciembre.
+...
+Agente: ¡Listo! Su cita quedó agendada para el lunes 28 de diciembre a las 10:00. Su folio es WALX7Y.
+```
+
+---
+
+_Todo lo que sigue es para desarrolladores._
+
+## Cómo funciona
 
 ```mermaid
 flowchart LR
@@ -54,7 +73,7 @@ flowchart LR
 `integration.py` es el único módulo que usa la parte de red del SDK. Todo lo demás es Python
 normal con un reloj inyectable, por eso el núcleo es fácil de probar.
 
-## Inicio rápido
+## Correrlo en vivo
 
 Necesitas Python 3.10 o más reciente.
 

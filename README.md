@@ -1,32 +1,50 @@
-# Voice booking agent for a laser clinic · ElevenLabs Agents + Python
+# A voice receptionist that books appointments · ElevenLabs + Python
 
 [Español](README.es.md)
 
-A Spanish-speaking (es-MX) voice receptionist that answers questions, checks real availability
-and books or cancels appointments. It is built on the
-[ElevenLabs Agents Platform](https://elevenlabs.io/docs/eleven-agents/overview) with the official
-[Python SDK](https://github.com/elevenlabs/elevenlabs-python), using **client tools** that run the
-booking logic in your own process.
-
-The use case comes from a real business: my family's small laser hair-removal studio in
-Metepec, Mexico. The repo ships with demo data, not the studio's real prices or schedule.
-
-> 🎧 **Demo recording:** _coming soon_
+**I built this to show how I would use the ElevenLabs API for a real business.** It is a
+portfolio project, based on my family's small laser hair-removal studio in Metepec, Mexico.
 
 ## What it does
 
-- Talks with the caller in Mexican Spanish, by microphone or as a text chat.
-- Explains services, prices and policies from a JSON catalog.
-- Checks availability against opening hours, service length, minimum notice and existing bookings.
-- Books an appointment only after reading the details back and getting a clear "yes", then gives
-  a short reference code that is easy to say out loud (no 0/O or 1/I).
-- Finds and cancels appointments, enforcing a 24-hour cancellation policy.
-- Hangs up politely and leaves a structured summary in ElevenLabs (outcome, service) plus an
-  evaluation of whether the agent confirmed before booking.
-- Runs **fully offline** in a simulation mode, so anyone can clone it and see it work without an
-  API key.
+1. A customer talks to it in Spanish, by voice or by text.
+2. It checks which times are really free and books or cancels the appointment.
+3. It repeats the details before booking and gives the customer a short reference code.
 
-## Architecture
+## Demo
+
+🎬 **Video: coming soon.** A 2-minute recording of a real call, made in my own studio.
+
+## Where this could be used
+
+- **A spa or beauty clinic** that wants to take bookings after hours, when nobody can pick up.
+- **A doctor's or dentist's office** that wants patients to book or cancel by voice instead of
+  waiting on hold.
+- **A salon or barbershop** that wants to stop losing calls while the staff is with a client.
+
+Each one only needs its own catalog file (services, prices, hours); the agent stays the same.
+
+## Try it in one minute (no API key needed)
+
+```bash
+pip install -e .
+booking-agent simulate
+```
+
+```
+Agente: ¡Hola! Gracias por llamar a Estudio Láser Demo, le atiende Sofía. ¿En qué le puedo ayudar?
+Cliente: Sí. ¿Tienen lugar el domingo?
+   -> check_availability({"service": "axilas", "date": "2026-12-27"})
+Agente: Los domingos estamos cerrados. El día más cercano con lugar es el lunes 28 de diciembre.
+...
+Agente: ¡Listo! Su cita quedó agendada para el lunes 28 de diciembre a las 10:00. Su folio es WALX7Y.
+```
+
+---
+
+_Everything below is for developers._
+
+## How it works
 
 ```mermaid
 flowchart LR
@@ -53,7 +71,7 @@ flowchart LR
 `integration.py` is the only module that imports the network parts of the SDK. Everything else
 is plain Python with an injectable clock, which is why the core is easy to test.
 
-## Quick start
+## Run it live
 
 Requires Python 3.10+.
 
