@@ -12,7 +12,9 @@ def test_bundled_catalog_loads(catalog: Catalog) -> None:
     assert catalog.hours_for(0) is not None
 
 
-@pytest.mark.parametrize("query", ["axilas", "Axila", "underarms", "Depilación láser de axilas"])
+@pytest.mark.parametrize(
+    "query", ["axilas", "Axila", "underarms", "Depilación láser de axilas", "Depilación de axilas"]
+)
 def test_find_service_by_alias_and_accents(catalog: Catalog, query: str) -> None:
     service = catalog.find_service(query)
     assert service is not None and service.id == "axilas"

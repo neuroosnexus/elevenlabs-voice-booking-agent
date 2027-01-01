@@ -167,7 +167,7 @@ class BookingService:
             if appointment.start - self.now() < notice:
                 raise BookingError(
                     f"Las cancelaciones se hacen con {self.catalog.cancellation_notice_hours} "
-                    "horas de anticipación. Le paso con una persona del equipo para ayudarle."
+                    "horas de anticipación. Si lo desea, alguien del equipo le puede llamar."
                 )
             cancelled = appointment.model_copy(update={"status": "cancelled"})
             self.store.save(cancelled)

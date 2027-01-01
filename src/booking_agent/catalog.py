@@ -85,6 +85,10 @@ class Catalog(BaseModel):
             if service.id == query:
                 return service
         matches = [s for s in self.services if s.matches(query)]
+        if not matches:
+            # Callers and LLMs skip words: "depilación de axilas" for "Depilación láser de axilas"
+            words = set(normalize(query).split())
+            matches = [s for s in self.services if words <= set(normalize(s.name).split())]
         return matches[0] if len(matches) == 1 else None
 
     def hours_for(self, weekday: int) -> tuple[time, time] | None:
