@@ -3,7 +3,7 @@
 [Español](README.es.md)
 
 **I built this to show how I would use the ElevenLabs API for a real business.** It is a
-portfolio project, based on my family's small laser hair-removal studio in Metepec, Mexico.
+portfolio project, based on a small laser hair-removal studio in Mexico.
 
 ## What it does
 
@@ -76,13 +76,16 @@ is plain Python with an injectable clock, which is why the core is easy to test.
 Requires Python 3.10+.
 
 ```bash
-git clone <this repo> && cd elevenlabs-voice-booking-agent
+git clone https://github.com/neuroosnexus/elevenlabs-voice-booking-agent.git
+cd elevenlabs-voice-booking-agent
 python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 
 booking-agent simulate             # offline: replays a scripted call through the real SDK dispatcher
 ```
+
+On Windows, use a short folder path: some ElevenLabs SDK files exceed the 260-character path limit.
 
 ### Live with ElevenLabs
 
@@ -112,7 +115,7 @@ src/booking_agent/
   integration.py    the only module that calls ElevenLabs
   simulate.py       offline scripted replay
   cli.py            booking-agent command
-tests/              50 tests, no network needed
+tests/              51 tests, no network needed
 ```
 
 ## Technical decisions
@@ -147,7 +150,7 @@ tests/              50 tests, no network needed
 ## Testing
 
 ```bash
-pytest          # 50 tests
+pytest          # 51 tests
 ruff check . && ruff format --check .
 mypy            # strict
 ```

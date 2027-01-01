@@ -3,7 +3,7 @@
 [English](README.md)
 
 **Hice esto para mostrar cómo usaría la API de ElevenLabs en un negocio real.** Es un proyecto de
-portafolio, basado en el pequeño estudio de depilación láser de mi familia en Metepec, México.
+portafolio, basado en un pequeño estudio de depilación láser en México.
 
 ## Qué hace
 
@@ -78,13 +78,16 @@ normal con un reloj inyectable, por eso el núcleo es fácil de probar.
 Necesitas Python 3.10 o más reciente.
 
 ```bash
-git clone <este repo> && cd elevenlabs-voice-booking-agent
+git clone https://github.com/neuroosnexus/elevenlabs-voice-booking-agent.git
+cd elevenlabs-voice-booking-agent
 python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 
 booking-agent simulate             # sin conexión: reproduce una llamada con el despachador real del SDK
 ```
+
+En Windows usa una carpeta con ruta corta: algunos archivos del SDK de ElevenLabs superan el límite de 260 caracteres.
 
 ### En vivo con ElevenLabs
 
@@ -114,7 +117,7 @@ src/booking_agent/
   integration.py    único módulo que llama a ElevenLabs
   simulate.py       reproducción de una llamada sin conexión
   cli.py            comando booking-agent
-tests/              50 pruebas, sin red
+tests/              51 pruebas, sin red
 ```
 
 ## Decisiones técnicas
@@ -150,7 +153,7 @@ tests/              50 pruebas, sin red
 ## Pruebas
 
 ```bash
-pytest          # 50 pruebas
+pytest          # 51 pruebas
 ruff check . && ruff format --check .
 mypy            # modo estricto
 ```
